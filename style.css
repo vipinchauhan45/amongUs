@@ -1,0 +1,138 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f2f2;
+  
+}
+
+.box{
+  position: relative;
+}
+
+.outer-box{
+  width: 150px;
+  height: 200px;
+  background-color: brown;
+  border: 8px solid black;
+  border-radius: 70px 70px 35px 35px;
+  position: relative;
+  z-index: 10;
+}
+
+.eye{
+  width: 100px;
+  height: 70px;
+  background-color: #7fd4e6;
+  border: 6px solid black;
+  border-radius: 40px;
+  position: absolute;
+  top: 25px;
+  left: 40px;
+}
+
+.eye-shine{
+  width: 35px;
+  height: 25px;
+  background-color: white;
+  border-radius: 20px;
+  position: absolute;
+  top: 12px;
+  left: 45px;
+}
+
+.hand{
+  width: 60px;
+  height: 110px;
+  background-color: brown;
+  border: 8px solid black;
+  border-radius: 25px;
+  position: absolute;
+  left: -35px;
+  top: 65px;
+}
+
+
+.legs{
+    position: absolute;
+    height: 200px;
+    width: 150px;
+    display: flex;
+    bottom: -180px;
+    left: 6px;
+    z-index: 1;
+    
+}
+
+.leg{
+    height: 75px;
+    width: 60px;
+    background-color: brown;
+    border: 8px solid black;
+    border-radius: 0 0 20px 20px;
+}
+
+.left-leg{
+    padding: 10px;
+    margin: 3px;
+}
+
+.right-leg{
+    padding: 10px;
+    margin: 3px;
+}
+
+
+@keyframes sequenceMove {
+
+  0%{
+    transform: translate(0,0) rotate(0deg) scale(0.5);
+  }
+
+  /* Move X */
+  15%{
+    transform: translateX(200px) rotate(0deg) scale(0.2);
+  }
+
+  /* Rotate at X */
+  30%{
+    transform: translateX(200px) rotate(360deg) skewX(45deg);
+  }
+
+  /* Back to center */
+  40%{
+    transform: translate(0,0) rotate(360deg) skewY(30deg);
+  }
+
+  /* Rotate again */
+  50%{
+    transform: translate(0,0) rotate(720deg);
+  }
+
+  /* Move Y */
+  65%{
+    transform: translateY(120px) rotate(720deg);
+  }
+
+  /* Rotate at Y */
+  80%{
+    transform: translateY(120px) rotate(1080deg) scale(1.5);
+  }
+
+  /* Back to start */
+  100%{
+    transform: translate(0,0) rotate(1440deg) skew(4, 1.5);
+  }
+}
+
+.box{
+  /* position: relative; */
+  animation: sequenceMove 6s ease-in-out infinite;
+}
